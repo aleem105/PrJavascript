@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>13 JavaScript Projects - Complete Bundle with Form Validation & Image Slider</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Navigation */
+        .nav {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .nav h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .nav p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .nav-btn {
+            padding: 8px 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Projects Container */
+        .projects-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .project {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s;
+        }
+
+        .project.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .project h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        /* ============ EXISTING PROJECTS STYLES (SAME AS BEFORE) ============ */
+        .todo-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        .todo-item:hover { transform: translateX(5px); }
+        .todo-item.completed { opacity: 0.6; background: #e9ecef; }
+        .todo-item.completed .todo-text { text-decoration: line-through; }
+        .todo-text { flex: 1; margin-left: 10px; }
+        .input-group { display: flex; gap: 10px; margin-bottom: 20px; }
+        .input-group input { flex: 1; padding: 12px; border: 2px solid #ddd; border-radius: 8px; }
+        .delete-btn { background: #dc3545; }
+        .clear-btn { background: #6c757d; margin-top: 20px; width: 100%; }
+        .stats { display: flex; justify-content: space-between; margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px; }
+        .stat-item { text-align: center; flex: 1; }
+        .stat-number { font-size: 24px; font-weight: bold; color: #667eea; }
+
+        .strength-meter { padding: 12px; border-radius: 8px; text-align: center; font-weight: bold; margin: 15px 0; }
+        .weak { background: #ff4444; color: white; }
+        .medium { background: #ffa500; color: white; }
+        .strong { background: #00c851; color: white; }
+
+        .recipe-card { background: #f8f9fa; padding: 15px; margin: 10px 0; border-radius: 10px; border-left: 4px solid #667eea; }
+        .quiz-option { margin: 10px 0; padding: 12px; background: #f8f9fa; border-radius: 8px; cursor: pointer; transition: all 0.3s; }
+        .quiz-option:hover { background: #e9ecef; transform: translateX(5px); }
+
+        .calculator-box { background: #1a1a1a; padding: 25px; border-radius: 25px; max-width: 400px; margin: 0 auto; }
+        #calcDisplay { width: 100%; height: 80px; font-size: 2rem; text-align: right; padding: 15px; background: #262626; color: #ffcc00; border: 2px solid #ffcc00; border-radius: 15px; font-family: monospace; margin-bottom: 20px; }
+        .calc-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .calc-btn { padding: 18px; font-size: 1.2rem; border: none; border-radius: 12px; cursor: pointer; background: #3d3d3d; color: white; transition: all 0.3s; }
+        .calc-btn:hover { background: #555; transform: scale(1.02); }
+        .operator-btn { background: #ff9500; }
+        .equal-btn { background: #ff9500; grid-column: span 2; }
+        .calc-clear-btn { background: #dc3545; }
+
+        .stopwatch-display { font-size: 48px; font-family: monospace; text-align: center; padding: 20px; background: #f8f9fa; border-radius: 10px; margin: 20px 0; }
+        .note-card { background: #f8f9fa; padding: 15px; margin: 10px 0; border-radius: 10px; border-left: 4px solid #667eea; }
+        .note-title { font-size: 18px; font-weight: bold; }
+
+        .age-box { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); padding: 35px; border-radius: 25px; max-width: 450px; margin: 0 auto; position: relative; }
+        .age-box::before { content: ''; position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px; background: linear-gradient(45deg, #ffcc00, #ff9500, #ff6b00, #ffcc00, #ff9500, #ff6b00); background-size: 300% 300%; border-radius: 28px; z-index: -1; animation: borderGlow 2s ease infinite; }
+        @keyframes borderGlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .age-input { width: 100%; padding: 15px; background: #262626; border: 2px solid #ffcc00; border-radius: 12px; color: white; }
+        .age-btn { width: 100%; padding: 15px; background: #ffcc00; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; }
+        #ageResult { margin-top: 25px; text-align: center; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 12px; color: white; }
+        .age-highlight { color: #ffcc00; font-weight: bold; font-size: 1.3rem; }
+
+        .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 500px; margin: 20px auto; }
+        .memory-card { aspect-ratio: 1; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 30px; transition: all 0.3s; }
+        .memory-card.flipped { background: white; transform: scale(0.95); }
+        .memory-card.matched { opacity: 0.5; cursor: default; background: #28a745; }
+
+        /* Video Player */
+        .drop-zone { border: 2px dashed #667eea; border-radius: 15px; padding: 30px; text-align: center; cursor: pointer; transition: all 0.3s; background: #f8f9fa; }
+        .drop-zone:hover { border-color: #764ba2; background: #e9ecef; }
+        .video-playlist-item { display: flex; align-items: center; gap: 10px; padding: 10px; margin: 5px 0; background: #f8f9fa; border-radius: 10px; cursor: pointer; }
+        .video-playlist-item.active { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+
+        /* ============ FORM VALIDATION STYLES (NEW) ============ */
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 20px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .form-group input.error {
+            border-color: #dc3545;
+            background: #fff0f0;
+        }
+        .form-group input.success {
+            border-color: #28a745;
+            background: #f0fff0;
+        }
+        .error-message {
+            color: #dc3545;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+        .success-message {
+            color: #28a745;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+        .form-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+        .validation-summary {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+        .validation-summary.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        .validation-summary.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        .password-strength-form {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* ============ IMAGE SLIDER STYLES (NEW) ============ */
+        .slider-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .slider-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+        .slider-images {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .slider-image {
+            min-width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 50%;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+        .slider-btn:hover {
+            background: rgba(0,0,0,0.8);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .slider-prev {
+            left: 15px;
+        }
+        .slider-next {
+            right: 15px;
+        }
+        .slider-dots {
+            text-align: center;
+            padding: 15px;
+            background: white;
+        }
+        .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: #bbb;
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .dot.active {
+            background: #667eea;
+            transform: scale(1.2);
+        }
+        .slider-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 10px;
+            font-size: 16px;
+        }
+        .slider-thumbnails {
+            display: flex;
+            gap: 10px;
+            padding: 15px;
+            background: white;
+            overflow-x: auto;
+        }
+        .thumbnail {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        .thumbnail:hover {
+            opacity: 1;
+        }
+        .thumbnail.active {
+            opacity: 1;
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .nav-buttons { flex-direction: column; max-height: 300px; }
+            .slider-image { height: 250px; }
+            .form-container { margin: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <h1> JavaScript Projects</h1>
+        <p>Form Validation + Image Slider + Video Player + 9 More Projects</p>
+        <div class="nav-buttons">
+            <button class="nav-btn" onclick="showProject('todo')">✅ To-Do List</button>
+            <button class="nav-btn" onclick="showProject('password')">🔐 Password</button>
+            <button class="nav-btn" onclick="showProject('recipe')">🍳 Recipe</button>
+            <button class="nav-btn" onclick="showProject('quiz')">📝 Quiz</button>
+            <button class="nav-btn" onclick="showProject('calculator')">🧮 Calculator</button>
+            <button class="nav-btn" onclick="showProject('stopwatch')">⏱️ Stopwatch</button>
+            <button class="nav-btn" onclick="showProject('notes')">📓 Notes</button>
+            <button class="nav-btn" onclick="showProject('agecalc')">🎂 Age Calc</button>
+            <button class="nav-btn" onclick="showProject('memory')">🎴 Memory</button>
+            <button class="nav-btn" onclick="showProject('videoplayer')">🎬 Video</button>
+            <button class="nav-btn" onclick="showProject('formvalidation')">📋 Form Validate</button>
+            <button class="nav-btn" onclick="showProject('imageslider')">🖼️ Image Slider</button>
+        </div>
+    </div>
+
+    <div class="projects-container">
+        <!-- PROJECT 1: TO-DO LIST -->
+        <div id="todo" class="project active">
+            <h2>✅ To-Do List App</h2>
+            <p>🎓 DOM manipulation | localStorage | Event handling</p>
+            <div class="input-group">
+                <input type="text" id="todoInput" placeholder="Enter a new task..." onkeypress="handleTodoEnter(event)">
+                <button onclick="addTodo()">➕ Add Task</button>
+            </div>
+            <div id="todoList"></div>
+            <div class="stats">
+                <div class="stat-item"><div class="stat-number" id="totalTasks">0</div><div>Total</div></div>
+                <div class="stat-item"><div class="stat-number" id="completedTasks">0</div><div>Completed</div></div>
+                <div class="stat-item"><div class="stat-number" id="pendingTasks">0</div><div>Pending</div></div>
+            </div>
+            <button class="clear-btn" onclick="clearAllTodos()">🗑️ Clear All Tasks</button>
+        </div>
+
+        <!-- PROJECT 2: PASSWORD STRENGTH -->
+        <div id="password" class="project">
+            <h2>🔐 Password Strength Checker</h2>
+            <p>🎓 Regular expressions | Real-time validation</p>
+            <input type="password" id="passwordInput" placeholder="Enter password..." style="width: 100%; padding: 12px;">
+            <div id="strengthMeter" class="strength-meter">Enter password to check strength</div>
+            <ul style="margin-top: 15px; font-size: 13px; color: #666;">
+                <li>✓ 8+ characters</li><li>✓ Uppercase letter</li><li>✓ Lowercase letter</li>
+                <li>✓ Number</li><li>✓ Special character (!@#$%^&*)</li>
+            </ul>
+        </div>
+
+        <!-- PROJECT 3: RECIPE FINDER -->
+        <div id="recipe" class="project">
+            <h2>🍳 Recipe Finder</h2>
+            <p>🎓 API integration | Dynamic content</p>
+            <div class="input-group">
+                <input type="text" id="ingredientInput" placeholder="Ingredients (e.g., chicken, rice)...">
+                <button onclick="searchRecipes()">🔍 Find Recipes</button>
+            </div>
+            <div id="recipeResults"></div>
+        </div>
+
+        <!-- PROJECT 4: QUIZ APP -->
+        <div id="quiz" class="project">
+            <h2>📝 Quiz App</h2>
+            <p>🎓 Arrays & Objects | State management</p>
+            <div id="quizQuestion"></div>
+            <div id="quizOptions"></div>
+            <button onclick="nextQuestion()" id="nextBtn" style="margin-top: 20px;">Next Question →</button>
+            <button onclick="restartQuiz()" id="restartBtn" style="display:none; margin-top: 20px;">🔄 Restart Quiz</button>
+            <div id="quizScore" style="margin-top: 15px; font-weight: bold;"></div>
+        </div>
+
+        <!-- PROJECT 5: CALCULATOR -->
+        <div id="calculator" class="project">
+            <h2>🧮 Professional Calculator</h2>
+            <p>🎓 Math operations | Keyboard support | Error handling</p>
+            <div class="calculator-box">
+                <input type="text" id="calcDisplay" readonly placeholder="0">
+                <div class="calc-buttons">
+                    <button class="calc-btn calc-clear-btn" onclick="clearDisplay()">C</button>
+                    <button class="calc-btn calc-clear-btn" onclick="deleteLast()">DEL</button>
+                    <button class="calc-btn operator-btn" onclick="appendToDisplay('%')">%</button>
+                    <button class="calc-btn operator-btn" onclick="appendToDisplay('/')">÷</button>
+                    <button class="calc-btn" onclick="appendToDisplay('7')">7</button>
+                    <button class="calc-btn" onclick="appendToDisplay('8')">8</button>
+                    <button class="calc-btn" onclick="appendToDisplay('9')">9</button>
+                    <button class="calc-btn operator-btn" onclick="appendToDisplay('*')">×</button>
+                    <button class="calc-btn" onclick="appendToDisplay('4')">4</button>
+                    <button class="calc-btn" onclick="appendToDisplay('5')">5</button>
+                    <button class="calc-btn" onclick="appendToDisplay('6')">6</button>
+                    <button class="calc-btn operator-btn" onclick="appendToDisplay('-')">-</button>
+                    <button class="calc-btn" onclick="appendToDisplay('1')">1</button>
+                    <button class="calc-btn" onclick="appendToDisplay('2')">2</button>
+                    <button class="calc-btn" onclick="appendToDisplay('3')">3</button>
+                    <button class="calc-btn operator-btn" onclick="appendToDisplay('+')">+</button>
+                    <button class="calc-btn" onclick="appendToDisplay('0')">0</button>
+                    <button class="calc-btn" onclick="appendToDisplay('.')">.</button>
+                    <button class="calc-btn equal-btn" onclick="calculateResult()">=</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROJECT 6: STOPWATCH -->
+        <div id="stopwatch" class="project">
+            <h2>⏱️ Stopwatch & Timer</h2>
+            <p>🎓 setInterval/clearInterval | Time management</p>
+            <div class="stopwatch-display" id="stopwatchDisplay">00:00:00</div>
+            <div style="text-align: center;">
+                <button onclick="startStopwatch()">▶️ Start</button>
+                <button onclick="pauseStopwatch()">⏸️ Pause</button>
+                <button onclick="resetStopwatch()">🔄 Reset</button>
+                <button onclick="recordLap()">⏱️ Lap</button>
+            </div>
+            <div id="lapsList" style="margin-top: 20px; max-height: 200px; overflow-y: auto;"></div>
+        </div>
+
+        <!-- PROJECT 7: NOTES APP -->
+        <div id="notes" class="project">
+            <h2>📓 Notes App</h2>
+            <p>🎓 CRUD operations | localStorage</p>
+            <input type="text" id="noteTitle" placeholder="Note title..." style="width: 100%; margin-bottom: 10px; padding: 12px;">
+            <textarea id="noteContent" rows="4" placeholder="Write your note here..." style="width: 100%; padding: 12px;"></textarea>
+            <button onclick="addNote()">💾 Save Note</button>
+            <div id="notesList" style="margin-top: 20px;"></div>
+        </div>
+
+        <!-- PROJECT 8: AGE CALCULATOR -->
+        <div id="agecalc" class="project">
+            <h2>🎂 Age Calculator with Animated Border</h2>
+            <p>🎓 Date calculations | Animated UI | Real-time updates</p>
+            <div class="age-box">
+                <h3>📅 Calculate Your Exact Age</h3>
+                <input type="date" id="dob" class="age-input">
+                <button class="age-btn" onclick="calculateAge()">✨ Calculate Age ✨</button>
+                <div id="ageResult">🎯 Select your birth date above</div>
+            </div>
+        </div>
+
+        <!-- PROJECT 9: MEMORY GAME -->
+        <div id="memory" class="project">
+            <h2>🎴 Memory Card Game</h2>
+            <p>🎓 Game logic | Array shuffling | Animations</p>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <span style="margin-right: 20px;">Moves: <span id="moves">0</span></span>
+                <span>Matches: <span id="matches">0</span>/8</span>
+            </div>
+            <div class="memory-grid" id="memoryGrid"></div>
+            <button onclick="initMemoryGame()" style="display: block; margin: 20px auto;">🔄 New Game</button>
+        </div>
+
+        <!-- PROJECT 10: VIDEO PLAYER -->
+        <div id="videoplayer" class="project">
+            <h2>🎬 Professional Video Player</h2>
+            <p>🎓 File API | Video controls | Playlist management</p>
+            <div class="drop-zone" id="dropZone">
+                <div>🎬 Drag & Drop Video Here or Click to Browse</div>
+                <input type="file" id="fileInput" accept="video/*" style="display: none;">
+                <button onclick="document.getElementById('fileInput').click()" style="margin-top: 10px;">📁 Select Video</button>
+            </div>
+            <div style="display: flex; gap: 10px; margin: 15px 0;">
+                <input type="text" id="videoUrlInput" placeholder="Enter video URL..." style="flex: 1; padding: 10px;">
+                <button onclick="addVideoUrl()">➕ Add URL</button>
+            </div>
+            <video id="videoPlayer" controls style="width: 100%; max-height: 350px; margin: 15px 0;"></video>
+            <div class="video-playlist" id="videoPlaylist"></div>
+        </div>
+
+        <!-- PROJECT 11: FORM VALIDATION (NEW) -->
+        <div id="formvalidation" class="project">
+            <h2>📋 Complete Form Validation</h2>
+            <p>🎓 Real-time validation| Error handling | User feedback</p>
+            <div class="form-container">
+                <div class="form-group">
+                    <label>👤 Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name (min 3 characters)">
+                    <div class="error-message" id="nameError">Name must be at least 3 characters</div>
+                    <div class="success-message" id="nameSuccess">✓ Valid name</div>
+                </div>
+
+                <div class="form-group">
+                    <label>📧 Email Address</label>
+                    <input type="email" id="email" placeholder="example@domain.com">
+                    <div class="error-message" id="emailError">Please enter a valid email (e.g., name@domain.com)</div>
+                    <div class="success-message" id="emailSuccess">✓ Valid email</div>
+                </div>
+
+                <div class="form-group">
+                    <label>📱 Phone Number</label>
+                    <input type="tel" id="phone" placeholder="+92 XXX XXXXXXX">
+                    <div class="error-message" id="phoneError">Please enter valid phone number (10-15 digits)</div>
+                    <div class="success-message" id="phoneSuccess">✓ Valid phone</div>
+                </div>
+
+                <div class="form-group">
+                    <label>🔐 Password</label>
+                    <input type="password" id="regPassword" placeholder="Create a strong password">
+                    <div class="password-strength-form" id="passwordStrengthForm"></div>
+                    <div class="error-message" id="passwordError">Password must be 8+ chars with uppercase, lowercase, number, special char</div>
+                    <div class="success-message" id="passwordSuccess">✓ Strong password</div>
+                </div>
+
+                <div class="form-group">
+                    <label>✓ Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Re-enter your password">
+                    <div class="error-message" id="confirmError">Passwords do not match</div>
+                    <div class="success-message" id="confirmSuccess">✓ Passwords match</div>
+                </div>
+
+                <button class="form-submit" onclick="validateAndSubmit()">✅ Submit Registration</button>
+
+                <div id="validationSummary" class="validation-summary"></div>
+            </div>
+        </div>
+
+        <!-- PROJECT 12: IMAGE SLIDER (NEW) -->
+        <div id="imageslider" class="project">
+            <h2>🖼️ Professional Image Slider</h2>
+            <p>🎓 Array manipulation | DOM events | Auto-play </p>
+            <div class="slider-container">
+                <div class="slider-wrapper">
+                    <div class="slider-images" id="sliderImages">
+                        <!-- Images will be added via JS -->
+                    </div>
+                    <button class="slider-btn slider-prev" onclick="prevSlide()">❮</button>
+                    <button class="slider-btn slider-next" onclick="nextSlide()">❯</button>
+                    <div class="slider-caption" id="sliderCaption"></div>
+                </div>
+                <div class="slider-dots" id="sliderDots"></div>
+                <div class="slider-thumbnails" id="sliderThumbnails"></div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button onclick="startAutoPlay()">▶️ Auto Play</button>
+                <button onclick="stopAutoPlay()">⏸️ Stop</button>
+                <button onclick="resetSlider()">🔄 Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== NAVIGATION ====================
+        function showProject(projectId) {
+            document.querySelectorAll('.project').forEach(p => p.classList.remove('active'));
+            document.getElementById(projectId).classList.add('active');
+        }
+
+        // ==================== TO-DO LIST ====================
+        let todos = [];
+        function loadTodos() { const saved = localStorage.getItem('todos'); if (saved) { todos = JSON.parse(saved); renderTodos(); } }
+        function saveTodos() { localStorage.setItem('todos', JSON.stringify(todos)); updateTodoStats(); }
+        function addTodo() {
+            const input = document.getElementById('todoInput');
+            if (input.value.trim()) { todos.push({ id: Date.now(), text: input.value.trim(), completed: false }); saveTodos(); renderTodos(); input.value = ''; }
+        }
+        function toggleTodo(id) { const todo = todos.find(t => t.id === id); if (todo) { todo.completed = !todo.completed; saveTodos(); renderTodos(); } }
+        function deleteTodo(id) { todos = todos.filter(t => t.id !== id); saveTodos(); renderTodos(); }
+        function clearAllTodos() { if (confirm('Clear all tasks?')) { todos = []; saveTodos(); renderTodos(); } }
+        function updateTodoStats() {
+            document.getElementById('totalTasks').textContent = todos.length;
+            document.getElementById('completedTasks').textContent = todos.filter(t => t.completed).length;
+            document.getElementById('pendingTasks').textContent = todos.filter(t => !t.completed).length;
+        }
+        function renderTodos() {
+            const container = document.getElementById('todoList');
+            if (!container) return;
+            if (todos.length === 0) { container.innerHTML = '<p style="text-align:center; color:#999;">No tasks yet</p>'; updateTodoStats(); return; }
+            container.innerHTML = todos.map(todo => `<div class="todo-item ${todo.completed ? 'completed' : ''}"><input type="checkbox" ${todo.completed ? 'checked' : ''} onchange="toggleTodo(${todo.id})"><span class="todo-text">${todo.text}</span><button class="delete-btn" onclick="deleteTodo(${todo.id})">Delete</button></div>`).join('');
+            updateTodoStats();
+        }
+        function handleTodoEnter(event) { if (event.key === 'Enter') addTodo(); }
+
+        // ==================== PASSWORD CHECKER ====================
+        function checkPasswordStrength() {
+            const pwd = document.getElementById('passwordInput').value;
+            const meter = document.getElementById('strengthMeter');
+            let strength = 0;
+            if (pwd.length >= 8) strength++;
+            if (/[A-Z]/.test(pwd)) strength++;
+            if (/[a-z]/.test(pwd)) strength++;
+            if (/[0-9]/.test(pwd)) strength++;
+            if (/[!@#$%^&*]/.test(pwd)) strength++;
+            if (!pwd) { meter.className = 'strength-meter'; meter.textContent = 'Enter password'; }
+            else if (strength <= 2) { meter.className = 'strength-meter weak'; meter.textContent = 'WEAK - Add more characters'; }
+            else if (strength <= 4) { meter.className = 'strength-meter medium'; meter.textContent = 'MEDIUM - Good but can be stronger'; }
+            else { meter.className = 'strength-meter strong'; meter.textContent = 'STRONG - Excellent password!'; }
+        }
+
+        // ==================== RECIPE FINDER ====================
+        function searchRecipes() {
+            const ingredients = document.getElementById('ingredientInput').value.trim();
+            const resultsDiv = document.getElementById('recipeResults');
+            if (!ingredients) { resultsDiv.innerHTML = '<p style="color:red;">Enter ingredients!</p>'; return; }
+            resultsDiv.innerHTML = '<p>Searching recipes...</p>';
+            setTimeout(() => {
+                const recipes = [
+                    { name: `${ingredients} Stir Fry`, time: '20 min', difficulty: 'Easy' },
+                    { name: `${ingredients} Pasta`, time: '25 min', difficulty: 'Medium' },
+                    { name: `${ingredients} Soup`, time: '30 min', difficulty: 'Easy' }
+                ];
+                resultsDiv.innerHTML = `<h3>Found ${recipes.length} recipes:</h3>` + recipes.map(r => `<div class="recipe-card"><strong>🍽️ ${r.name}</strong><br>⏱️ ${r.time} | 📊 ${r.difficulty}</div>`).join('');
+            }, 500);
+        }
+
+        // ==================== QUIZ APP ====================
+        const quizData = [
+            { q: "What does HTML stand for?", opts: ["Hyper Text Markup Language", "High Tech Modern Language", "Hyper Transfer Markup Language", "Home Tool Markup Language"], correct: 0 },
+            { q: "Which is a JavaScript framework?", opts: ["Django", "React", "Rails", "Flask"], correct: 1 },
+            { q: "What does CSS stand for?", opts: ["Creative Style Sheets", "Computer Style Sheets", "Cascading Style Sheets", "Colorful Style Sheets"], correct: 2 }
+        ];
+        let currentQ = 0, quizScore = 0, selectedAns = null;
+        function loadQuestion() {
+            if (currentQ < quizData.length) {
+                const q = quizData[currentQ];
+                document.getElementById('quizQuestion').innerHTML = `<h3>Question ${currentQ+1}/${quizData.length}</h3><p style="font-size:18px; margin:15px 0;">${q.q}</p>`;
+                document.getElementById('quizOptions').innerHTML = q.opts.map((opt,idx) => `<div class="quiz-option" onclick="selectAnswer(${idx})" id="opt${idx}">${String.fromCharCode(65+idx)}. ${opt}</div>`).join('');
+                document.getElementById('nextBtn').style.display = 'block';
+                document.getElementById('restartBtn').style.display = 'none';
+                document.getElementById('quizScore').innerHTML = `Score: ${quizScore}/${quizData.length}`;
+            } else { showResult(); }
+        }
+        function selectAnswer(selected) {
+            selectedAns = selected;
+            for(let i=0;i<4;i++) { let opt = document.getElementById(`opt${i}`); if(opt) { opt.style.background = i===selected ? '#667eea' : '#f8f9fa'; opt.style.color = i===selected ? 'white' : 'black'; } }
+        }
+        function nextQuestion() {
+            if(selectedAns === null) { alert('Select an answer!'); return; }
+            if(selectedAns === quizData[currentQ].correct) quizScore++;
+            currentQ++; selectedAns = null; loadQuestion();
+        }
+        function showResult() {
+            document.getElementById('quizQuestion').innerHTML = `<h3>🎉 Quiz Completed!</h3><p style="font-size:24px; margin:20px;">Your Score: ${quizScore}/${quizData.length}</p>`;
+            document.getElementById('quizOptions').innerHTML = '';
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('restartBtn').style.display = 'block';
+            document.getElementById('quizScore').innerHTML = '';
+        }
+        function restartQuiz() { currentQ = 0; quizScore = 0; selectedAns = null; loadQuestion(); }
+
+        // ==================== CALCULATOR ====================
+        const calcDisplay = document.getElementById('calcDisplay');
+        function appendToDisplay(val) { if (calcDisplay.value === 'Error') calcDisplay.value = ''; calcDisplay.value += val; }
+        function clearDisplay() { calcDisplay.value = ''; }
+        function deleteLast() { calcDisplay.value = calcDisplay.value.slice(0, -1); }
+        function calculateResult() {
+            try { let expr = calcDisplay.value.replace(/×/g, '*').replace(/÷/g, '/'); calcDisplay.value = eval(expr); }
+            catch(e) { calcDisplay.value = 'Error'; setTimeout(() => { if(calcDisplay.value === 'Error') clearDisplay(); }, 1500); }
+        }
+
+        // ==================== STOPWATCH ====================
+        let stopwatchInterval = null, stopwatchTime = 0;
+        function formatTime(ms) { let hours = Math.floor(ms / 3600000); let minutes = Math.floor((ms % 3600000) / 60000); let seconds = Math.floor((ms % 60000) / 1000); return `${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`; }
+        function updateStopwatchDisplay() { document.getElementById('stopwatchDisplay').textContent = formatTime(stopwatchTime); }
+        function startStopwatch() { if(stopwatchInterval) return; let startTime = Date.now() - stopwatchTime; stopwatchInterval = setInterval(() => { stopwatchTime = Date.now() - startTime; updateStopwatchDisplay(); }, 100); }
+        function pauseStopwatch() { if(stopwatchInterval) { clearInterval(stopwatchInterval); stopwatchInterval = null; } }
+        function resetStopwatch() { pauseStopwatch(); stopwatchTime = 0; updateStopwatchDisplay(); document.getElementById('lapsList').innerHTML = ''; }
+        function recordLap() { const lapTime = formatTime(stopwatchTime); const lapsDiv = document.getElementById('lapsList'); lapsDiv.innerHTML += `<div style="background:#f8f9fa; padding:10px; margin:5px 0; border-radius:8px;">Lap ${lapsDiv.children.length + 1}: ${lapTime}</div>`; }
+
+        // ==================== NOTES APP ====================
+        let notes = [];
+        function loadNotes() { const saved = localStorage.getItem('notes'); if(saved) { notes = JSON.parse(saved); renderNotes(); } }
+        function saveNotes() { localStorage.setItem('notes', JSON.stringify(notes)); }
+        function addNote() {
+            const title = document.getElementById('noteTitle').value.trim();
+            const content = document.getElementById('noteContent').value.trim();
+            if(title || content) { notes.push({ id: Date.now(), title: title || 'Untitled', content: content, date: new Date().toLocaleDateString() }); saveNotes(); renderNotes(); document.getElementById('noteTitle').value = ''; document.getElementById('noteContent').value = ''; }
+        }
+        function deleteNote(id) { notes = notes.filter(n => n.id !== id); saveNotes(); renderNotes(); }
+        function renderNotes() {
+            const container = document.getElementById('notesList');
+            if(!container) return;
+            if(notes.length === 0) { container.innerHTML = '<p style="color:#999;">No notes yet</p>'; return; }
+            container.innerHTML = notes.map(note => `<div class="note-card"><div class="note-title">📝 ${note.title}</div><div style="color:#666; font-size:12px;">${note.date}</div><div style="margin:10px 0;">${note.content}</div><button onclick="deleteNote(${note.id})" style="background:#dc3545;">Delete</button></div>`).join('');
+        }
+
+        // ==================== AGE CALCULATOR ====================
+        function calculateAge() {
+            const birthDateInput = document.getElementById('dob').value;
+            const resultDisplay = document.getElementById('ageResult');
+            if (!birthDateInput) { resultDisplay.innerHTML = "⚠️ Please select your birth date!"; return; }
+            const birthDate = new Date(birthDateInput);
+            const today = new Date();
+            if (birthDate > today) { resultDisplay.innerHTML = "❌ Birth date cannot be in the future!"; return; }
+            let years = today.getFullYear() - birthDate.getFullYear();
+            let months = today.getMonth() - birthDate.getMonth();
+            let days = today.getDate() - birthDate.getDate();
+            if (days < 0) { months--; const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0); days += lastMonth.getDate(); }
+            if (months < 0) { years--; months += 12; }
+            const totalDays = Math.floor((today - birthDate) / (1000 * 60 * 60 * 24));
+            resultDisplay.innerHTML = `🎉 Your Age: <span class="age-highlight">${years}</span> Years, <span class="age-highlight">${months}</span> Months, <span class="age-highlight">${days}</span> Days<br>📊 Total Days: <span class="age-highlight">${totalDays}</span>`;
+        }
+
+        // ==================== MEMORY GAME ====================
+        const emojis = ['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼','🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼'];
+        let cards = [], flippedCards = [], matchedCards = [], moves = 0, lockBoard = false;
+        function shuffleArray(arr) { for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+        function initMemoryGame() { cards = shuffleArray([...emojis]); flippedCards = []; matchedCards = []; moves = 0; lockBoard = false; document.getElementById('moves').textContent = moves; document.getElementById('matches').textContent = '0'; renderMemoryGame(); }
+        function renderMemoryGame() {
+            const grid = document.getElementById('memoryGrid');
+            if(!grid) return;
+            grid.innerHTML = cards.map((card, index) => `<div class="memory-card ${flippedCards.includes(index) || matchedCards.includes(index) ? 'flipped' : ''} ${matchedCards.includes(index) ? 'matched' : ''}" onclick="flipCard(${index})">${flippedCards.includes(index) || matchedCards.includes(index) ? card : '?'}</div>`).join('');
+        }
+        function flipCard(index) { if(lockBoard || flippedCards.includes(index) || matchedCards.includes(index) || flippedCards.length === 2) return; flippedCards.push(index); moves++; document.getElementById('moves').textContent = moves; renderMemoryGame(); if(flippedCards.length === 2) checkMatch(); }
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            if(cards[card1] === cards[card2]) { matchedCards.push(card1, card2); flippedCards = []; document.getElementById('matches').textContent = matchedCards.length / 2; if(matchedCards.length === cards.length) setTimeout(() => alert(`🎉 You won! Moves: ${moves}`), 100); renderMemoryGame(); }
+            else { lockBoard = true; setTimeout(() => { flippedCards = []; lockBoard = false; renderMemoryGame(); }, 1000); }
+        }
+
+        // ==================== VIDEO PLAYER ====================
+        let videoPlaylist = [], currentVideoIndex = -1;
+        const videoPlayer = document.getElementById('videoPlayer');
+        function loadVideoPlaylist() { const saved = localStorage.getItem('videoPlaylist'); if (saved) { videoPlaylist = JSON.parse(saved); renderVideoPlaylist(); } }
+        function saveVideoPlaylist() { localStorage.setItem('videoPlaylist', JSON.stringify(videoPlaylist)); }
+        function renderVideoPlaylist() {
+            const container = document.getElementById('videoPlaylist');
+            if (videoPlaylist.length === 0) { container.innerHTML = '<div style="text-align:center; padding:20px; color:#999;">No videos. Import or add URL!</div>'; return; }
+            container.innerHTML = videoPlaylist.map((video, index) => `<div class="video-playlist-item ${currentVideoIndex === index ? 'active' : ''}" onclick="playVideo(${index})"><span>${video.isLocal ? '📁' : '🌐'}</span><span style="flex:1;">${video.title}</span><button style="background:#dc3545; padding:5px 10px; border:none; border-radius:5px; color:white;" onclick="event.stopPropagation(); deleteVideo(${index})">🗑️</button></div>`).join('');
+        }
+        function playVideo(index) { if (index >= 0 && index < videoPlaylist.length) { currentVideoIndex = index; videoPlayer.src = videoPlaylist[index].url; videoPlayer.load(); videoPlayer.play(); renderVideoPlaylist(); } }
+        function addVideoUrl() { const url = document.getElementById('videoUrlInput').value.trim(); if (url) { let title = url.split('/').pop(); videoPlaylist.push({ title: title, url: url, isLocal: false }); saveVideoPlaylist(); renderVideoPlaylist(); if (videoPlaylist.length === 1) playVideo(0); document.getElementById('videoUrlInput').value = ''; } }
+        function deleteVideo(index) { videoPlaylist.splice(index, 1); if (currentVideoIndex >= videoPlaylist.length) currentVideoIndex = videoPlaylist.length - 1; if (videoPlaylist.length === 0) { videoPlayer.src = ''; currentVideoIndex = -1; } else if (currentVideoIndex >= 0) { playVideo(currentVideoIndex); } saveVideoPlaylist(); renderVideoPlaylist(); }
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        dropZone.addEventListener('click', () => fileInput.click());
+        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.style.borderColor = '#764ba2'; });
+        dropZone.addEventListener('dragleave', () => { dropZone.style.borderColor = '#667eea'; });
+        dropZone.addEventListener('drop', (e) => { e.preventDefault(); dropZone.style.borderColor = '#667eea'; if (e.dataTransfer.files && e.dataTransfer.files[0] && e.dataTransfer.files[0].type.startsWith('video/')) { const file = e.dataTransfer.files[0]; const url = URL.createObjectURL(file); videoPlaylist.push({ title: file.name, url: url, isLocal: true }); saveVideoPlaylist(); renderVideoPlaylist(); if (videoPlaylist.length === 1) playVideo(0); } });
+        fileInput.addEventListener('change', (e) => { if (e.target.files && e.target.files[0]) { const file = e.target.files[0]; const url = URL.createObjectURL(file); videoPlaylist.push({ title: file.name, url: url, isLocal: true }); saveVideoPlaylist(); renderVideoPlaylist(); if (videoPlaylist.length === 1) playVideo(0); } });
+
+        // ==================== FORM VALIDATION (NEW) ====================
+        function validateName() {
+            const name = document.getElementById('fullName').value.trim();
+            const errorDiv = document.getElementById('nameError');
+            const successDiv = document.getElementById('nameSuccess');
+            if (name.length >= 3) {
+                document.getElementById('fullName').classList.remove('error');
+                document.getElementById('fullName').classList.add('success');
+                errorDiv.style.display = 'none';
+                successDiv.style.display = 'block';
+                return true;
+            } else {
+                document.getElementById('fullName').classList.remove('success');
+                document.getElementById('fullName').classList.add('error');
+                errorDiv.style.display = 'block';
+                successDiv.style.display = 'none';
+                return false;
+            }
+        }
+
+        function validateEmail() {
+            const email = document.getElementById('email').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const errorDiv = document.getElementById('emailError');
+            const successDiv = document.getElementById('emailSuccess');
+            if (emailRegex.test(email)) {
+                document.getElementById('email').classList.remove('error');
+                document.getElementById('email').classList.add('success');
+                errorDiv.style.display = 'none';
+                successDiv.style.display = 'block';
+                return true;
+            } else {
+                document.getElementById('email').classList.remove('success');
+                document.getElementById('email').classList.add('error');
+                errorDiv.style.display = 'block';
+                successDiv.style.display = 'none';
+                return false;
+            }
+        }
+
+        function validatePhone() {
+            const phone = document.getElementById('phone').value.trim();
+            const phoneRegex = /^[0-9+\-\s]{10,15}$/;
+            const errorDiv = document.getElementById('phoneError');
+            const successDiv = document.getElementById('phoneSuccess');
+            if (phoneRegex.test(phone)) {
+                document.getElementById('phone').classList.remove('error');
+                document.getElementById('phone').classList.add('success');
+                errorDiv.style.display = 'none';
+                successDiv.style.display = 'block';
+                return true;
+            } else {
+                document.getElementById('phone').classList.remove('success');
+                document.getElementById('phone').classList.add('error');
+                errorDiv.style.display = 'block';
+                successDiv.style.display = 'none';
+                return false;
+            }
+        }
+
+        function validateRegistrationPassword() {
+            const password = document.getElementById('regPassword').value;
+            const strengthDiv = document.getElementById('passwordStrengthForm');
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[a-z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[!@#$%^&*]/.test(password)) strength++;
+            
+            if (strength <= 2) strengthDiv.innerHTML = '🔴 Weak password';
+            else if (strength <= 4) strengthDiv.innerHTML = '🟡 Medium password';
+            else strengthDiv.innerHTML = '🟢 Strong password';
+            
+            const isValid = strength >= 4;
+            const errorDiv = document.getElementById('passwordError');
+            const successDiv = document.getElementById('passwordSuccess');
+            if (isValid) {
+                document.getElementById('regPassword').classList.remove('error');
+                document.getElementById('regPassword').classList.add('success');
+                errorDiv.style.display = 'none';
+                successDiv.style.display = 'block';
+            } else {
+                document.getElementById('regPassword').classList.remove('success');
+                document.getElementById('regPassword').classList.add('error');
+                errorDiv.style.display = 'block';
+                successDiv.style.display = 'none';
+            }
+            validateConfirmPassword();
+            return isValid;
+        }
+
+        function validateConfirmPassword() {
+            const password = document.getElementById('regPassword').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            const errorDiv = document.getElementById('confirmError');
+            const successDiv = document.getElementById('confirmSuccess');
+            if (password === confirm && password !== '') {
+                document.getElementById('confirmPassword').classList.remove('error');
+                document.getElementById('confirmPassword').classList.add('success');
+                errorDiv.style.display = 'none';
+                successDiv.style.display = 'block';
+                return true;
+            } else {
+                document.getElementById('confirmPassword').classList.remove('success');
+                document.getElementById('confirmPassword').classList.add('error');
+                errorDiv.style.display = 'block';
+                successDiv.style.display = 'none';
+                return false;
+            }
+        }
+
+        function validateAndSubmit() {
+            const isNameValid = validateName();
+            const isEmailValid = validateEmail();
+            const isPhoneValid = validatePhone();
+            const isPasswordValid = validateRegistrationPassword();
+            const isConfirmValid = validateConfirmPassword();
+            
+            const summary = document.getElementById('validationSummary');
+            if (isNameValid && isEmailValid && isPhoneValid && isPasswordValid && isConfirmValid) {
+                summary.className = 'validation-summary success';
+                summary.innerHTML = '✅ Registration Successful! All fields are valid.';
+                setTimeout(() => { summary.style.display = 'none'; }, 3000);
+            } else {
+                summary.className = 'validation-summary error';
+                summary.innerHTML = '❌ Please fix all errors before submitting.';
+            }
+            summary.style.display = 'block';
+            setTimeout(() => { summary.style.display = 'none'; }, 4000);
+        }
+
+        // Add event listeners for form validation
+        document.getElementById('fullName')?.addEventListener('input', validateName);
+        document.getElementById('email')?.addEventListener('input', validateEmail);
+        document.getElementById('phone')?.addEventListener('input', validatePhone);
+        document.getElementById('regPassword')?.addEventListener('input', validateRegistrationPassword);
+        document.getElementById('confirmPassword')?.addEventListener('input', validateConfirmPassword);
+
+        // ==================== IMAGE SLIDER (NEW) ====================
+        const images = [
+            { url: "https://picsum.photos/id/1015/800/400", title: "🏔️ Mountain Landscape" },
+            { url: "https://picsum.photos/id/104/800/400", title: "🦌 Deer in Forest" },
+            { url: "https://picsum.photos/id/106/800/400", title: "🌸 Beautiful Flowers" },
+            { url: "https://picsum.photos/id/107/800/400", title: "🐎 Running Horse" },
+            { url: "https://picsum.photos/id/116/800/400", title: "⛲ Lake and Mountains" },
+            { url: "https://picsum.photos/id/119/800/400", title: "📷 Nature Photography" }
+        ];
+        
+        let currentSlide = 0;
+        let autoPlayInterval = null;
+        
+        function renderSlider() {
+            const sliderImages = document.getElementById('sliderImages');
+            sliderImages.innerHTML = images.map(img => `<img src="${img.url}" class="slider-image" alt="${img.title}">`).join('');
+            updateSliderPosition();
+            
+            const dotsContainer = document.getElementById('sliderDots');
+            dotsContainer.innerHTML = images.map((_, idx) => `<span class="dot ${idx === currentSlide ? 'active' : ''}" onclick="goToSlide(${idx})"></span>`).join('');
+            
+            const thumbnailsContainer = document.getElementById('sliderThumbnails');
+            thumbnailsContainer.innerHTML = images.map((img, idx) => `<img src="${img.url}" class="thumbnail ${idx === currentSlide ? 'active' : ''}" onclick="goToSlide(${idx})">`).join('');
+            
+            document.getElementById('sliderCaption').textContent = images[currentSlide].title;
+        }
+        
+        function updateSliderPosition() {
+            const sliderImages = document.getElementById('sliderImages');
+            sliderImages.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % images.length;
+            updateSlider();
+        }
+        
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + images.length) % images.length;
+            updateSlider();
+        }
+        
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+        
+        function updateSlider() {
+            updateSliderPosition();
+            document.querySelectorAll('.dot').forEach((dot, idx) => { dot.classList.toggle('active', idx === currentSlide); });
+            document.querySelectorAll('.thumbnail').forEach((thumb, idx) => { thumb.classList.toggle('active', idx === currentSlide); });
+            document.getElementById('sliderCaption').textContent = images[currentSlide].title;
+        }
+        
+        function startAutoPlay() {
+            if (autoPlayInterval) clearInterval(autoPlayInterval);
+            autoPlayInterval = setInterval(() => { nextSlide(); }, 3000);
+        }
+        
+        function stopAutoPlay() {
+            if (autoPlayInterval) { clearInterval(autoPlayInterval); autoPlayInterval = null; }
+        }
+        
+        function resetSlider() { goToSlide(0); stopAutoPlay(); }
+        
+        // Initialize slider
+        renderSlider();
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTodos();
+            loadNotes();
+            initMemoryGame();
+            loadQuestion();
+            loadVideoPlaylist();
+            document.getElementById('passwordInput')?.addEventListener('input', checkPasswordStrength);
+            const dobInput = document.getElementById('dob');
+            if(dobInput) dobInput.max = new Date().toISOString().split('T')[0];
+        });
+    </script>
+</body>
+</html>
